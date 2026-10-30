@@ -3,17 +3,17 @@ variables:
   - name: BASE_URL
     value: https://api.staging.surfari.dev/api/v1
   - name: TOKEN
-    value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzMzU0NmNmZi1jYjJkLTQxMjMtODE0ZC0yYmYwNGQ2OGZjOTIiLCJzaWQiOiIwY2FjODg1Ny0xMzAzLTQ4ZDAtYTg2Yy1jOWYwNGI0MGYyOGYiLCJpYXQiOjE3OTI3NTY1MjcsImV4cCI6MTc5Mjg0MjkyN30.5vZgdo1i8CK4g8PTpvJy3wKuOdzL0LJ5CrWHlbjHRZ4
+    value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIzMzU0NmNmZi1jYjJkLTQxMjMtODE0ZC0yYmYwNGQ2OGZjOTIiLCJzaWQiOiJmMjcwNjExMC05Y2Q1LTQ2MjktOTE4Zi04NDc4NWVmNjMyNzYiLCJpYXQiOjE3OTMwOTc1NDQsImV4cCI6MTc5MzE4Mzk0NH0.ebcZzG4XNlNAnZBPj16-OXKb695hiSrHRBQwHfVY5SY
   - name: REFRESH_TOKEN
-    value: rt_21e3c1ec2eb8d6b9f8518afe3872c5badd3d89c1b21b15c871b3ff7446726394
+    value: rt_5514353933dfc8920f610a621dcd42208606cb1455859f92f1993fd0d05adc7f
   - name: FORGET_PASS_TOKEN
     value: cb15e23033eaa1aedf504743df0efcf23f80cbdf477d94c4
   - name: PASSWORD
     value: Flexsin@123
   - name: LATITUDE
-    value: "33.08056"
+    value: "32.069948"
   - name: LONGITUDE
-    value: " 35.104914"
+    value: "34.761768"
   - name: SPOT_ID
     value: b0182785-551d-484e-b353-a5dabcad1fe3
   - name: MAPBOX_KEY

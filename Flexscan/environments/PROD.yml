@@ -1,0 +1,6 @@
+name: PROD
+color: "#346AB2"
+variables:
+  - name: BASE_URL
+    value: https://api.flexscanai.com/api/
+    description: ""

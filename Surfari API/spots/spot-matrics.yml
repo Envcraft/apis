@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{BASE_URL}}/spot-matrics?lat={{LATITUDE}}&lng={{LONGITUDE}}"
+  url: "{{BASE_URL}}/spot-matrics?lat={{LATITUDE}}&lng={{LONGITUDE}}&id=e0764b4c-94c2-47ca-897d-81c3e990c71c"
   headers:
     - name: Authorization
       value: "{{TOKEN}}"
@@ -17,9 +17,12 @@ http:
       value: "{{LONGITUDE}}"
       type: query
     - name: date
-      value: 2026-10-22
+      value: 2026-10-27
       type: query
       disabled: true
+    - name: id
+      value: e0764b4c-94c2-47ca-897d-81c3e990c71c
+      type: query
   auth: inherit
 
 runtime:
