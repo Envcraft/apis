@@ -1,16 +1,20 @@
 info:
-  name: Send OTP
+  name: lab login
   type: http
-  seq: 1
+  seq: 3
 
 http:
   method: POST
-  url: "{{BASE_URL}}/send-otp"
+  url: "{{BASE_URL}}/account/login/"
   body:
     type: json
     data: |-
       {
-        "mobile": "91886-073-3786"
+        "username": "manlab@yopmail.com",
+        "password": "Jaipharma@123",
+        "time_zone": "Asia/Calcutta",
+        "city": "NA",
+        "fcm_token": "0"
       }
   auth: inherit
 

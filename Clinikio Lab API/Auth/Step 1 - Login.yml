@@ -1,0 +1,39 @@
+info:
+  name: Step 1 - Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/account/login/"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "username": "manlab@yopmail.com",
+        "password": "Jaipharma@123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var json = res.getBody();\r
+
+        if (json.token) { bru.setCollectionVar('token', json.token); }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 1 of lab login.
+
+  For lab accounts the response includes mpin_required: true and a list of users under data.users.
+  The token is auto-saved to the collection variable for Step 2.

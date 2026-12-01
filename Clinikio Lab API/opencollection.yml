@@ -1,0 +1,32 @@
+opencollection: 1.0.0
+
+info:
+  name: Clinikio Lab API
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: BASE_URL
+      value: https://clinikio.com/v1/api/
+    - name: token
+      value: 371779d2cc99bc4466f89b89d20153b0b63af4d4
+    - name: request_id
+      value: ""
+    - name: request_uuid
+      value: ""
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

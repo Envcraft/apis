@@ -1,0 +1,43 @@
+info:
+  name: Dashboard Stats
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/v1/api/lab/dashboard/"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  params:
+    - name: store_id
+      value: ""
+      type: query
+      description: Optional. LabManagement branch ID. Omit for all-branches view.
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Returns the four dashboard card stats for the authenticated lab user.
+
+  Response includes two scopes:
+    overall — aggregated across all branches
+    labs    — per-branch breakdown (one entry per active LabManagement branch)
+
+  Each scope contains:
+    total_requests           — Total Number of Requests
+    completed_consultations  — Completed Consultations
+    total_staff_members      — Total Staff Members
+    total_commission         — Approved commission total
+    currency                 — Lab's currency code (e.g. NGN)
+
+  Optional query param: ?store_id=<int> (currently unused — both scopes always returned).
+
+  Requires: Token auth

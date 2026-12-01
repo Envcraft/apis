@@ -1,0 +1,28 @@
+info:
+  name: Consultation Status
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/lab/consultation/status/{{request_id}}/"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Polls the live status of a lab broadcast consultation.
+
+  Set request_id to a valid LabCallRequest UUID.
+
+  Poll every 5-10 seconds while status is: pending, initiated, searching.
+  Stop when: completed, cancelled, timeout_terminated.
+  Show cycle-prompt dialog when: prompt_cycle_1, prompt_cycle_2.
+  Navigate to call when: doctor_assigned, call_in_progress.
+
+  No authentication required.

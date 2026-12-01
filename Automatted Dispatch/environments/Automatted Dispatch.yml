@@ -2,4 +2,5 @@ name: Automatted Dispatch
 variables:
   - name: BASE_URL
     value: https://adambulette.com/api/patient-portal
-    description: ""
+  - name: TOKEN
+    value: Bearer eyJpdiI6ImI4M2Y0cGdpTmZrZElMQVp6dXhuTlE9PSIsInZhbHVlIjoiNHVLaUxqQ0ZyRURNYVF1cW41bXdja253dktUR0hOdlVLbktyMDBwSVFvbGxVblJMdDhWS2ZmemV4amtvTVNYbDJ6KzFjRUFCTjFoTEFuK2dvZkFZajJkZWVmQlZHWVJYdGFYMW8yN1l2RUE9IiwibWFjIjoiZGU5N2NlZmRlYzI5YTlhZTAxZmUwOWQyYjk2MWZlNjIzOGFkYmY5MzVhOGVlOGMyNTA2N2Y0M2NlMzBjZTY0YSIsInRhZyI6IiJ9

@@ -1,0 +1,37 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/login"
+  body:
+    type: json
+    data: |-
+      {
+        "mobile": "+1917-225-6244",
+        "dob": "02/24/1948"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (res.getStatus() === 200 && response.verify_token) {
+            bru.setEnvVar("TOKEN", `Bearer ${response.verify_token}`);
+
+            console.log("TOKEN saved successfully.");
+        } else {
+            console.error("Login failed or verify_token is missing.");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

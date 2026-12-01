@@ -1,0 +1,46 @@
+info:
+  name: Step 2 - Verify MPIN
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/account/verify-mpin/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "ids": "LAB505",
+          "mpin": "1305",
+          "fcm_token": "",
+          "time_zone": "Africa/Lagos"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var json = res.getBody();\r
+
+        if (json.token) { bru.setCollectionVar('token', json.token); }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 2 of lab login.
+
+  Use the token from Step 1 in the Authorization header.
+  ids = User ID from the Step 1 data.users list.
+  mpin = 4-digit PIN.
+
+  The returned token is used for all subsequent requests.

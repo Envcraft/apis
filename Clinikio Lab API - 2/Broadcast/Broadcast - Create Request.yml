@@ -1,0 +1,65 @@
+info:
+  name: Broadcast - Create Request
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/request-patient-broadcast/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "patient_name": "John Doe",
+          "patient_age": "35",
+          "patient_gender": "m",
+          "patient_phone": "+2348012345678",
+          "patient_email": "",
+          "specialty_id": 1,
+          "country_id": 1,
+          "state_id": null,
+          "complaint": "Persistent headache and fever for 3 days",
+          "description": "Patient also reports mild cough",
+          "vitals": {
+              "bp": "120/80",
+              "temp": "37.5",
+              "pulse": "80"
+          },
+          "call_type": "video"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Creates a broadcast consultation request on behalf of a patient and immediately triggers the doctor search.
+
+  Required fields:
+    patient_name, patient_age, patient_gender (m/f/o), patient_phone,
+    specialty_id, country_id, complaint
+
+  Optional fields:
+    patient_email, state_id, description, vitals (JSON object), call_type (video/audio)
+
+  The request is created with call_status=4 (pending) and the broadcast task fires asynchronously.
+  Poll /v1/api/lab/broadcast/status/ to track doctor acceptance.
+
+  Response:
+    request_uuid     — use for status polling and patient-response calls
+    request_id       — integer PK
+    consultation_fee — in lab's preferred currency
+    currency_code    — e.g. NGN
+    currency_symbol  — e.g. ₦
+    doctor_count     — number of doctors notified
+
+  Requires: Token auth

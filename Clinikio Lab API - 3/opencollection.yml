@@ -1,0 +1,44 @@
+opencollection: 1.0.0
+
+info:
+  name: Clinikio Lab API - 3
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: BASE_URL
+      value: https://clinikio.com
+    - name: token
+      value: 371779d2cc99bc4466f89b89d20153b0b63af4d4
+    - name: request_id
+      value: ""
+    - name: request_uuid
+      value: ""
+
+docs:
+  content: |-
+    All lab-facing API endpoints for the Clinikio backend.
+
+    Auth flow:
+      1. Run 'Step 1 - Login' — saves temp token automatically.
+      2. Run 'Step 2 - Verify MPIN' — saves final token automatically.
+      3. All other requests use {{token}} automatically.
+
+    Base URL variable: change BASE_URL to http://127.0.0.1:8000 for local testing.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

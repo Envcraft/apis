@@ -1,21 +1,14 @@
 info:
   name: profile
   type: http
-  seq: 3
+  seq: 2
 
 http:
   method: GET
   url: "{{BASE_URL}}/me"
   headers:
     - name: Authorization
-      value: Bearer  1276|YvHySzg5pnwnCJlG6XKo7PgVcP9omWejy2FwHkQ503b2de1c
-  body:
-    type: json
-    data: |-
-      {
-        "mobile": "91886-073-3786",
-        "code": "999838"
-      }
+      value: Bearer                        eyJpdiI6ImI4M2Y0cGdpTmZrZElMQVp6dXhuTlE9PSIsInZhbHVlIjoiNHVLaUxqQ0ZyRURNYVF1cW41bXdja253dktUR0hOdlVLbktyMDBwSVFvbGxVblJMdDhWS2ZmemV4amtvTVNYbDJ6KzFjRUFCTjFoTEFuK2dvZkFZajJkZWVmQlZHWVJYdGFYMW8yN1l2RUE9IiwibWFjIjoiZGU5N2NlZmRlYzI5YTlhZTAxZmUwOWQyYjk2MWZlNjIzOGFkYmY5MzVhOGVlOGMyNTA2N2Y0M2NlMzBjZTY0YSIsInRhZyI6IiJ9
   auth: inherit
 
 settings:

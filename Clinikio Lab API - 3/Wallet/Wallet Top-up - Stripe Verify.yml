@@ -1,0 +1,33 @@
+info:
+  name: Wallet Top-up - Stripe Verify
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/wallet/stripe/verify/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "session_id": "cs_test_a0NNpk1cOavz3jK4JhCR65C4F6VTX7t6GHPhULUEWRRWJfDzxDQ8c5RJoe",
+          "payment_intent_id": "pi_3UhqbKHbAHvvJMU70dRJBAph"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 2 — verifies the Stripe payment (session_id from checkout, or payment_intent_id after 3-D Secure) and credits LabWallet. Safe to call more than once; credited at most once per reference.
+
+  Requires: Token auth

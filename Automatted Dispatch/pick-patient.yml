@@ -1,19 +1,21 @@
 info:
-  name: Verify OTP
+  name: pick-patient
   type: http
-  seq: 2
+  seq: 3
 
 http:
   method: POST
-  url: "{{BASE_URL}}/verify-otp"
+  url: "{{BASE_URL}}/pick-patient"
+  headers:
+    - name: Authorization
+      value: "{{TOKEN}}"
   body:
     type: json
     data: |-
       {
         "mobile": "91886-073-3786",
-        "code": "164380"
+        "code": "999838"
       }
-  auth: inherit
 
 settings:
   encodeUrl: true

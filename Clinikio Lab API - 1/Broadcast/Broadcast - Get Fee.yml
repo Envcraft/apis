@@ -1,0 +1,52 @@
+info:
+  name: Broadcast - Get Fee
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/v1/api/lab/broadcast/fee/?specialty_id=1&country_id=235&language_id=English"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  params:
+    - name: specialty_id
+      value: "1"
+      type: query
+      description: Required. Specialties PK.
+    - name: country_id
+      value: "235"
+      type: query
+      description: Required. Country PK.
+    - name: state_id
+      value: ""
+      type: query
+      description: Optional. State PK.
+      disabled: true
+    - name: language_id
+      value: English
+      type: query
+      description: Optional. Language PK (comma-separated).
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Returns consultation fee, lab commission, and available doctor count before creating a request.
+
+  Call this first so the mobile app can display the fee to the lab staff.
+
+  Response:
+    fee             — consultation fee in lab's preferred currency
+    currency_code   — e.g. NGN
+    currency_symbol — e.g. ₦
+    doctor_count    — number of available doctors matching the criteria
+    lab_commission  — commission the lab earns per consultation (in lab's currency)
+    specialty_name  — resolved specialty name
+
+  Requires: Token auth

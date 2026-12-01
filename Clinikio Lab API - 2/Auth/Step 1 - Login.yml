@@ -1,0 +1,49 @@
+info:
+  name: Step 1 - Login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/account/login/"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "username": "manlab@yopmail.com",
+          "password": "Jaipharma@123"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var json = res.getBody();\r
+
+        if (json.token) {\r
+
+        \    bru.setCollectionVar('token', json.token);\r
+
+        \    console.log('Temp token saved. mpin_required:', json.mpin_required);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 1 of lab login.
+
+  For lab accounts the response includes:
+    mpin_required: true
+    token: temporary token (used in Step 2 header)
+    data.users: list of sub-accounts with ids field
+
+  The temp token is auto-saved to {{token}} for Step 2.

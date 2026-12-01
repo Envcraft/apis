@@ -1,0 +1,26 @@
+info:
+  name: Wallet - Get Balance + Gateway
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/v1/api/lab/wallet/"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Returns wallet balance, currency, minimum top-up amount, and which gateway to use (paystack for NGN, stripe for every other currency).
+
+  Call this before Wallet Top-up or Buy Plan to decide which gateway flow to run.
+
+  Requires: Token auth

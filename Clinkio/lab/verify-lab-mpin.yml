@@ -1,0 +1,28 @@
+info:
+  name: verify-lab-mpin
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/account/verify-mpin/"
+  headers:
+    - name: Authorization
+      value: Bearer 371779d2cc99bc4466f89b89d20153b0b63af4d4
+  body:
+    type: json
+    data: |-
+      {
+        "ids": "LAB505",
+        "mpin": "1305",
+        "fcm_token": "device_fcm_token",
+        "time_zone": "Africa/Lagos"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

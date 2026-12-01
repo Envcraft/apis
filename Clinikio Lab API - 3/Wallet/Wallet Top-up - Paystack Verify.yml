@@ -1,0 +1,32 @@
+info:
+  name: Wallet Top-up - Paystack Verify
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/wallet/paystack/verify/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "reference": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 2 — verifies the Paystack payment and credits LabWallet. Safe to call more than once; credited at most once per reference.
+
+  Requires: Token auth

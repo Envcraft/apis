@@ -1,0 +1,32 @@
+info:
+  name: Broadcast - Continue
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/lab/broadcast/patient-response/"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "request_uuid": "{{request_uuid}}",
+          "response": "continue"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Called when the lab taps Continue on the cycle-boundary prompt.
+  Resume polling Consultation Status after a successful response.
+
+  No authentication required.

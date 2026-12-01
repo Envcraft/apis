@@ -1,0 +1,32 @@
+info:
+  name: Broadcast - Cancel
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/lab/broadcast/patient-response/"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+          "request_uuid": "{{request_uuid}}",
+          "response": "cancel"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Called when the lab taps Cancel on the cycle-boundary prompt.
+  Cancels the consultation and credits a refund to the lab wallet.
+
+  No authentication required.

@@ -4,7 +4,7 @@ info:
   seq: 3
 
 http:
-  method: GET
+  method: POST
   url: "{{BASE_URL}}/users/me/llm"
   headers:
     - name: Authorization

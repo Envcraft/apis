@@ -1,0 +1,34 @@
+info:
+  name: Wallet Top-up - Stripe Checkout
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/wallet/stripe/checkout/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "amount": 150
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 1 of wallet top-up for non-NGN wallets. Returns session_id and checkout_url.
+
+  Open checkout_url in a web view; when it navigates to success_url_prefix, call Stripe Verify with session_id.
+
+  Requires: Token auth
