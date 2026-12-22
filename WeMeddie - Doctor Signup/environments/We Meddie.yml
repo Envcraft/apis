@@ -1,0 +1,8 @@
+name: We Meddie
+variables:
+  - name: BASE_URL
+    value: https://wemeddie.com/v1/api/
+    description: ""
+  - name: TOKEN
+    value: ""
+    description: ""

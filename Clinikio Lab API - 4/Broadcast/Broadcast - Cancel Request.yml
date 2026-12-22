@@ -1,0 +1,28 @@
+info:
+  name: Broadcast - Cancel Request
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/request-patient-broadcast/ba70b8de-7e8b-4cca-8c88-583efc12796f/cancel/"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Same endpoint as 'Broadcast - Create Request', sent as multipart/form-data because it includes one or more files under the repeated 'attachments' key (e.g. a photo of a prior report).
+
+  Do not set a Content-Type header manually here — let Postman set the multipart boundary.
+
+  All non-file fields above are plain form fields, not JSON — same required/optional rules apply.
+
+  Requires: Token auth

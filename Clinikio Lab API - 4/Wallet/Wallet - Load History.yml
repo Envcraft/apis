@@ -1,0 +1,40 @@
+info:
+  name: Wallet - Load History
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/v1/api/lab/wallet/load-history/?page=1&page_size=20"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: page_size
+      value: "20"
+      type: query
+      description: Max 100.
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Returns paginated credit transactions on the lab wallet, newest first.
+
+  Transaction types: ADD_BALANCE, REFUND
+
+  Query params: ?page=&page_size= (page_size capped at 100, default 20).
+
+  amount/balance_after are converted to the lab's own currency (LabWallet.wallet is stored in BASE_CURRENCY); date is ISO 8601.
+
+  Response includes a top-level pagination object: {page, page_size, total, total_pages}.
+
+  Requires: Token auth

@@ -1,0 +1,51 @@
+info:
+  name: Step 2 - Registration
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}doctor/profile-step-two/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: regname_1
+        type: text
+        value: REG-123456
+      - name: country_1
+        type: text
+        value: "{{countryId}}"
+      - name: awardingname_1
+        type: text
+        value: "{{countryIdName}}"
+      - name: year_1
+        type: text
+        value: "2012"
+      - name: certificate_1
+        type: file
+        value:
+          - fixtures/document.pdf
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200 or 201\", function () {\r
+
+        \  expect([200,201]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: One card = one set of `_N` fields (regname_2, country_2, ... for a second card).

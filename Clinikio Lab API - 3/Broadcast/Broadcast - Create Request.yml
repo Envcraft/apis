@@ -12,26 +12,11 @@ http:
     - name: Authorization
       value: Token {{token}}
   body:
-    type: json
-    data: |-
-      {
-          "patient_name": "John Doe",
-          "patient_age": "35",
-          "patient_gender": "m",
-          "patient_phone": "+2348012345678",
-          "patient_email": "allare@yopmail.com",
-          "specialty_id": 1,
-          "country_id": 1,
-          "state_id": null,
-          "complaint": "Persistent headache and fever for 3 days",
-          "description": "Patient also reports mild cough",
-          "vitals": {
-              "bp": "120/80",
-              "temp": "37.5",
-              "pulse": "80"
-          },
-          "call_type": "video"
-      }
+    type: multipart-form
+    data:
+      - name: file
+        type: text
+        value: "123"
   auth: inherit
 
 settings:

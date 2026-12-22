@@ -1,0 +1,63 @@
+info:
+  name: Signup
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}account/signup/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "first_name": "{{firstName}}",
+        "last_name": "{{lastName}}",
+        "phone_number": "{{dialCode}}{{phoneNumber}}",
+        "user_type": "Doctor",
+        "email": "{{doctorEmail}}",
+        "password": "{{doctorPassword}}",
+        "referral_code": "",
+        "time_zone": "{{timeZone}}",
+        "city": "{{city}}",
+        "business_name": "",
+        "address": "",
+        "fcm_token": "fcmtoken"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: "const stamp = Date.now();\r
+
+        bru.setCollectionVar(\"doctorEmail\", \"qa.doctor\" + stamp + \"@yopmail.com\");\r
+
+        bru.setCollectionVar(\"phoneNumber\", \"9\" + String(stamp).slice(-9));"
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });\r
+
+        const body = res.getBody();\r
+
+        if (body.uuid) {\r
+
+        \  bru.setCollectionVar(\"signupUuid\", body.uuid);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Makes a new email and phone each run and saves `signupUuid`. The OTP goes to that email/phone.

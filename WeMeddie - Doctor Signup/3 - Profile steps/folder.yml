@@ -1,0 +1,7 @@
+info:
+  name: 3 - Profile steps
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

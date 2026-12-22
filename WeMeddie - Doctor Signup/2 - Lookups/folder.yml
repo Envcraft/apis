@@ -1,0 +1,7 @@
+info:
+  name: 2 - Lookups
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

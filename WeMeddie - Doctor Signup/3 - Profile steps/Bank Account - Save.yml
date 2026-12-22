@@ -1,0 +1,45 @@
+info:
+  name: Bank Account - Save
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}doctor/bank-details/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "account_holder": "{{firstName}} {{lastName}}",
+        "account_number": "123456789012",
+        "bank_name": "Test Bank",
+        "branch": "India",
+        "ifsc": "TEST0001234",
+        "currency": "INR"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "`branch` (bank country) and `ifsc` are optional. `currency` is a 3-letter code."

@@ -1,0 +1,35 @@
+info:
+  name: Wallet Top-up - Stripe Process Payment
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/wallet/stripe/process-payment/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "amount": 150,
+          "payment_method_id": "pm_card_visa"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Native Stripe SDK flow (non-NGN): charges a card PaymentMethod directly.
+
+  If requires_action is true, run the SDK's handleNextAction(client_secret) for 3-D Secure, then call Stripe Verify with payment_intent_id. If false, the wallet is already credited.
+
+  Requires: Token auth

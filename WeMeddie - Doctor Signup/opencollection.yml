@@ -1,0 +1,73 @@
+opencollection: 1.0.0
+
+info:
+  name: WeMeddie - Doctor Signup
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: baseUrl
+      value: https://staging.wemeddie.com/v1/api/
+    - name: doctorPassword
+      value: Test@1234
+    - name: firstName
+      value: QA
+    - name: lastName
+      value: Doctor
+    - name: dialCode
+      value: "+91"
+    - name: timeZone
+      value: Asia/Kolkata
+    - name: city
+      value: Noida
+    - name: otp
+      value: ""
+    - name: doctorEmail
+      value: ""
+    - name: phoneNumber
+      value: ""
+    - name: signupUuid
+      value: ""
+    - name: token
+      value: 7b5b3e2a115b0ce16a61173a277e920602fd22e7
+    - name: specialtyId
+      value: ""
+    - name: designationId
+      value: ""
+    - name: languageId
+      value: ""
+    - name: countryId
+      value: ""
+    - name: countryIdName
+      value: ""
+    - name: cityId
+      value: ""
+
+docs:
+  content: |-
+    Doctor sign-up flow, in the order the app sends it.
+
+    1. Account: Signup -> Verify OTP (saves `token`). Login gets a token for an existing doctor instead.
+    2. Lookups: speciality, designation, language, country, city (each saves the first id).
+    3. Profile steps: Personal Info -> Registration -> Qualifications -> Bank Account -> Other Info.
+
+    Signup makes a new email/phone each run. Put the OTP you receive in the `otp` variable before Verify OTP.
+    Change `baseUrl` to switch server (staging by default; prod is https://wemeddie.com/v1/api/).
+    File fields point to fixtures/profile.jpg and fixtures/document.pdf: re-pick them after import if your tool cannot find them.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

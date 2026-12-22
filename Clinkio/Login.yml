@@ -13,8 +13,8 @@ http:
     type: json
     data: |-
       {
-        "username": "manlab@yopmail.com",
-        "password": "Jaipharma@123",
+        "username": "allare@yopmail.com",
+        "password": "Flexsin@123",
         "time_zone": "Asia/Calcutta",
         "city": "NA",
         "fcm_token": "0"

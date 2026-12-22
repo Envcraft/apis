@@ -1,0 +1,87 @@
+info:
+  name: Broadcast - Create Request
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/request-patient-broadcast/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "patient_name": "John Doe",
+          "patient_age": "35",
+          "patient_gender": "male",
+          "patient_phone": "+2348012345678",
+          "patient_email": "john.doe@example.com",
+          "specialty_id": 1,
+          "country_id": 235,
+          "state_id": null,
+          "complaint": "Persistent headache and fever for 3 days",
+          "weight": "70kg",
+          "blood_pressure": "120/80",
+          "pulse_rate": "80",
+          "temperature": "37.5",
+          "blood_sugar": "",
+          "saturation": "",
+          "respiratory_rate": ""
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var json = res.getBody();\r
+
+        if (json.data && json.data.request_uuid) {\r
+
+        \    bru.setCollectionVar('request_uuid', json.data.request_uuid);\r
+
+        \    bru.setCollectionVar('request_id', json.data.request_id);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Creates a broadcast consultation request on behalf of a patient, charges the lab's wallet up front for the quoted fee (see Broadcast - Get Fee), and immediately triggers the doctor broadcast in the background.
+
+  Required fields:
+    patient_name, patient_age, patient_gender (male/female/other), patient_phone,
+    patient_email, specialty_id, country_id, complaint
+
+  Optional fields:
+    state_id, weight, blood_pressure, pulse_rate, temperature, blood_sugar,
+    saturation, respiratory_rate (all free-text vitals strings), attachments
+    (files — see the multipart variant below)
+
+  `description` and `call_type` are NOT accepted by this endpoint — they are silently ignored.
+
+  Plain application/json works for vitals-only requests with no attachments. The moment attachments are included, the request must be sent as multipart/form-data instead (see 'Broadcast - Create Request (with attachments)').
+
+  The request is created with call_status=4 (pending) and the broadcast task fires asynchronously after the debit commits.
+  Poll /v1/api/lab/broadcast/status/ to track doctor acceptance.
+
+  Response (201):
+    request_uuid     — use for status polling and patient-response calls (auto-saved to {{request_uuid}})
+    request_id       — integer PK (auto-saved to {{request_id}})
+    consultation_fee — in lab's preferred currency
+    currency_code    — e.g. NGN
+    currency_symbol  — e.g. ₦
+    doctor_count     — number of doctors notified
+    wallet_balance   — remaining lab wallet balance after the debit
+
+  402 — insufficient wallet balance: {required_amount, wallet_balance, currency_code, currency_symbol}. Nothing is created and the wallet is untouched.
+
+  Requires: Token auth

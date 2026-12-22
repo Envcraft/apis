@@ -1,0 +1,48 @@
+info:
+  name: Step 3 - Qualifications
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{BASE_URL}}doctor/profile-step-three/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: qualification_1
+        type: text
+        value: MBBS
+      - name: body_1
+        type: text
+        value: National Medical Commission
+      - name: year_1
+        type: text
+        value: "2010"
+      - name: certificate_1
+        type: file
+        value:
+          - fixtures/document.pdf
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Same `_N` numbering as step 2.

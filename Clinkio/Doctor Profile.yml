@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{BASE_URL}}/doctor/profile"
+  url: "{{BASE_URL}}/patient/doctor-details/8227d607-c8dc-4f81-b15d-bfd4f427c0df"
   headers:
     - name: Authorization
-      value: Token 3b03a0bd7885ba3240e215f3441a0942928b5754
+      value: Token 7674e0575b4a2771523e635dcf065dba62f79208
   auth: inherit
 
 settings:

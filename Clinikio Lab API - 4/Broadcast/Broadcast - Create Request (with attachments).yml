@@ -1,0 +1,77 @@
+info:
+  name: Broadcast - Create Request (with attachments)
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/request-patient-broadcast/"
+  headers:
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: patient_name
+        type: text
+        value: Ravi Kant
+      - name: patient_age
+        type: text
+        value: "35"
+      - name: patient_gender
+        type: text
+        value: male
+      - name: patient_phone
+        type: text
+        value: "+2348012345678"
+      - name: patient_email
+        type: text
+        value: john.doe@example.com
+      - name: specialty_id
+        type: text
+        value: "1"
+      - name: country_id
+        type: text
+        value: "235"
+      - name: complaint
+        type: text
+        value: Persistent headache and fever for 3 days
+      - name: weight
+        type: text
+        value: 70kg
+      - name: blood_pressure
+        type: text
+        value: 120/80
+      - name: pulse_rate
+        type: text
+        value: "80"
+      - name: temperature
+        type: text
+        value: "37.5"
+      - name: attachments
+        type: file
+        value: []
+      - name: attachments
+        type: file
+        value: []
+        description: Repeat this field once per file.
+      - name: language_id
+        type: text
+        value: 1, 2, 3
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Same endpoint as 'Broadcast - Create Request', sent as multipart/form-data because it includes one or more files under the repeated 'attachments' key (e.g. a photo of a prior report).
+
+  Do not set a Content-Type header manually here — let Postman set the multipart boundary.
+
+  All non-file fields above are plain form fields, not JSON — same required/optional rules apply.
+
+  Requires: Token auth

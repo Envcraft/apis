@@ -1,0 +1,53 @@
+info:
+  name: Step 2 - Verify MPIN
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/account/verify-mpin/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "ids": "LABSF002",
+          "mpin": "1234",
+          "fcm_token": "",
+          "time_zone": "Africa/Lagos"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "var json = res.getBody();\r
+
+        if (json.token) {\r
+
+        \    bru.setCollectionVar('token', json.token);\r
+
+        \    console.log('Final token saved. user_type:', json.user_type);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Step 2 of lab login.
+
+  Use the temp token from Step 1 in the Authorization header.
+    ids  = User ID from Step 1 data.users list (e.g. 'LAB001')
+    mpin = 4-digit PIN
+
+  The final token returned here is used for all subsequent authenticated requests.
+  It is auto-saved to {{token}}.

@@ -1,0 +1,5 @@
+name: WeMeddie
+variables:
+  - name: BASE_URL
+    value: https://wemeddie.com/v1/api
+    description: ""

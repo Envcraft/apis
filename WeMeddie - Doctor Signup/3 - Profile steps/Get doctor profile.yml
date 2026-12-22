@@ -1,0 +1,32 @@
+info:
+  name: Get doctor profile
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE_URL}}doctor/profile/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: What the app reloads after every step.

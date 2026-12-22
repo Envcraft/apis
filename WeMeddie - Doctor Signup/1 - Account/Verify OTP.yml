@@ -1,0 +1,47 @@
+info:
+  name: Verify OTP
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}account/otp-verification/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "otp": "{{otp}}",
+        "uuid": "{{signupUuid}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });\r
+
+        const body = res.getBody();\r
+
+        if (body.token) {\r
+
+        \  bru.setCollectionVar(\"token\", body.token);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Set `otp` first. Saves `token` for every later request.

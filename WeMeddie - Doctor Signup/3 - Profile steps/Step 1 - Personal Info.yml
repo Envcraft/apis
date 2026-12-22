@@ -1,0 +1,88 @@
+info:
+  name: Step 1 - Personal Info
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}doctor/profile-step-one/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: first_name
+        type: text
+        value: "{{firstName}}"
+      - name: last_name
+        type: text
+        value: "{{lastName}}"
+      - name: bio
+        type: text
+        value: Consultant physician with 10 years of practice.
+      - name: image
+        type: file
+        value:
+          - fixtures/profile.jpg
+      - name: birth_date
+        type: text
+        value: 1985-06-15
+      - name: gender
+        type: text
+        value: "1"
+      - name: language
+        type: text
+        value: "{{languageId}}"
+      - name: id_proof
+        type: file
+        value:
+          - fixtures/document.pdf
+      - name: other_lan
+        type: text
+        value: ""
+      - name: specialist_qualified_date
+        type: text
+        value: 2015-03-01
+      - name: specialties_id
+        type: text
+        value: "{{specialtyId}}"
+      - name: subspecialty
+        type: text
+        value: Cardiology,Echocardiography
+      - name: designation_id
+        type: text
+        value: "{{designationId}}"
+      - name: country
+        type: text
+        value: "{{countryId}}"
+      - name: city
+        type: text
+        value: "{{cityId}}"
+      - name: address
+        type: text
+        value: 12 Test Street
+      - name: postcode
+        type: text
+        value: "201301"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: "gender: 1 Male, 2 Female, 3 Others. Repeat `language` once per language. `subspecialty` is comma-separated. The app sends `image` only when a new photo is picked. `postcode` is optional."

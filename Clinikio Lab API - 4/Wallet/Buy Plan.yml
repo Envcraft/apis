@@ -1,0 +1,38 @@
+info:
+  name: Buy Plan
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{BASE_URL}}/v1/api/lab/buy-plan/"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: json
+    data: |-
+      {
+          "plan_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: |-
+  Buy a plan — same effect as Wallet Top-up, except the amount comes from a PlanFeature (plan_id) instead of a free-form amount, and the purchase is also recorded in PlanPurchaseHistory.
+
+  Also reachable at {{BASE_URL}}/v1/api/account/buy-plan/ (shared dispatcher — routes lab accounts here automatically).
+
+  Step 1 — send only plan_id (and amount for the "Others" plan): starts the payment, same response shape as Paystack Initialize / Stripe Checkout above.
+  Step 2 — send plan_id with reference (Paystack) or payment_intent_id (Stripe) from step 1: credits the wallet.
+  One-call shortcut (Stripe): send plan_id with payment_intent_id set to a pm_... PaymentMethod id from the SDK to charge and credit in a single call.
+
+  Requires: Token auth

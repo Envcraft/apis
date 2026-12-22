@@ -1,0 +1,58 @@
+info:
+  name: Step 4 - Other Info (Hospitals)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}doctor/profile-step-four/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  body:
+    type: multipart-form
+    data:
+      - name: hospital_1
+        type: text
+        value: City Care Hospital
+      - name: address_1
+        type: text
+        value: 45 Hospital Road
+      - name: phone_1
+        type: text
+        value: "{{dialCode}}9876543210"
+      - name: country
+        type: text
+        value: "{{countryId}}"
+      - name: address
+        type: text
+        value: 12 Test Street
+      - name: state
+        type: text
+        value: ""
+        disabled: true
+      - name: pincode
+        type: text
+        value: ""
+        disabled: true
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Last step. `hospital_N`, `address_N`, `phone_N` per hospital card.

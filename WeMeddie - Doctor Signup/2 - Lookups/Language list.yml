@@ -1,0 +1,53 @@
+info:
+  name: Language list
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseUrl}}account/language/?page=1&page_size=100"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Authorization
+      value: Token {{token}}
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: page_size
+      value: "100"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"status is 200\", function () {\r
+
+        \  expect([200]).to.include(res.getStatus());\r
+
+        });\r
+
+        const body = res.getBody();\r
+
+        const d = body && body.data;\r
+
+        const list = (d && d.results) || (Array.isArray(d) ? d : []);\r
+
+        if (list.length) {\r
+
+        \  bru.setCollectionVar(\"languageId\", list[0].id);\r
+
+        \  bru.setCollectionVar(\"languageIdName\", list[0].name);\r
+
+        }"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: Saves the first item's id as `languageId`.

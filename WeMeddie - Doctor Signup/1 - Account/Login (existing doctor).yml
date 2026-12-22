@@ -1,0 +1,45 @@
+info:
+  name: Login (existing doctor)
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{BASE_URL}}account/login/"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "username": "sanchitdoctor@yopmail.com",
+        "password": "Flexsin@123",
+        "time_zone": "Asia/Kolkata",
+        "city": "Noida",
+        "fcm_token": "0"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test("status is 200", function () {
+          expect([200]).to.include(res.getStatus());
+        });
+        const body = res.getBody();
+        if (body.token) {
+          bru.setCollectionVar("token", body.token);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: 'Instead of Signup + OTP: set `doctorEmail` and `doctorPassword` to an existing doctor. A wrong password still returns 200 with message "Invalid password."'
