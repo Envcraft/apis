@@ -13,14 +13,20 @@ http:
       value: application/json
   body:
     type: json
-    data: |-
+    data: |+
       {
-        "username": "sanchitdoctor@yopmail.com",
+        "username": "wemeddie.lab.2312@yopmail.com",
         "password": "Flexsin@123",
         "time_zone": "Asia/Kolkata",
         "city": "Noida",
         "fcm_token": "0"
       }
+
+
+      // wemeddie.hospital.2312\@yopmail.com | HP1179  |
+      // wemeddie.pharmacy.2312\@yopmail.com | PH180   |
+      // wemeddie.lab.2312\@yopmail.com      | LAB181  |
+
   auth: inherit
 
 runtime:
